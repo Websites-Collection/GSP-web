@@ -1,0 +1,31 @@
+{
+  // Cloudflare Workers config for the GSP static site.
+  // NOTE: the Worker name must match the existing Cloudflare project that serves
+  // solutionspartner.org; confirm before deploying with this file.
+  "name": "gsp-web",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    // Serve the repository root; files listed in .assetsignore are not published.
+    "directory": ".",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true
+    },
+    "issues": {
+      "enabled": true
+    }
+  }
+}
