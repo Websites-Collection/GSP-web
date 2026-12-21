@@ -1,8 +1,8 @@
 {
   // Cloudflare Workers config for the GSP static site.
-  // NOTE: the Worker name must match the existing Cloudflare project that serves
-  // solutionspartner.org; confirm before deploying with this file.
-  "name": "gsp-web",
+  // The Worker name matches the existing "gsp-website" Worker that serves
+  // solutionspartner.org (confirmed by the owner).
+  "name": "gsp-website",
   "compatibility_date": "2026-12-21",
   "assets": {
     // Serve the repository root; files listed in .assetsignore are not published.
