@@ -1,0 +1,10 @@
+# Not part of the public site
+.git
+.github
+.harnesskit
+.claude
+node_modules
+README.md
+CNAME
+wrangler.jsonc
+.assetsignore
