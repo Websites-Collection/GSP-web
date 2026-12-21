@@ -274,6 +274,10 @@ This site is optimized for deployment on:
 - **AWS Amplify**
 - Any Node.js-compatible hosting
 
+### Cloudflare Workers (current production host)
+
+`wrangler.jsonc` publishes the repository root as static assets to the `gsp-website` Worker. `.github/workflows/deploy-cloudflare.yml` deploys it on every push to `main` (or by hand from the Actions tab). It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (permission: Workers Scripts, Edit) and `CLOUDFLARE_ACCOUNT_ID`. If the Cloudflare "Workers Builds" integration is also connected to this repository, disconnect it so only one of them deploys.
+
 ### Environment Variables
 ```
 NEXT_PUBLIC_FORM_ENDPOINT=your-form-api-endpoint
