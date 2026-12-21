@@ -2,6 +2,21 @@
 
 A premium, high-converting B2B appointment-generation platform built with modern web technologies and sophisticated motion design. This site positions Global Solutions Partner as a specialized appointment-generation system for financial advisors, retirement professionals, pension review specialists, and selected service businesses across the US and UK.
 
+## ⚠️ Current implementation (read this first)
+
+The sections below describe the original product brief. **What is actually in this repository today** is a single, self-contained static page:
+
+- `index.html` - the whole site (inline CSS, a small inline script, GSAP loaded from cdnjs, fonts from jsDelivr, images embedded as base64). There is no Next.js, React, Tailwind or build step, so `npm install` / `npm run dev` do not apply. To preview locally run `python3 -m http.server` in this folder.
+- `robots.txt`, `sitemap.xml`, `404.html` - crawl and error files for the production site.
+- `public/images/og-image.jpg` - 1200x630 social-share image referenced by the Open Graph / Twitter tags. (`design-reference.png`, `hero-skyline.jpg` and `logo-animation.mp4` in the same folder are not used by the page.)
+- Production domain: `https://www.globalsolutionpartners.studio/` (canonical). `CNAME` currently names `solutionspartner.org`, which serves the same page with a canonical pointing to the `.studio` host.
+
+**Open items**
+
+- The contact form does not send data anywhere yet (see the `TODO(owner)` comment above the form in `index.html`). Connect it to a form endpoint or CRM.
+- Social links in the footer and the Privacy / Terms / Cookies pages are placeholders.
+- Confirm how the production host is deployed: `solutionspartner.org/public/...` currently returns 404, so only `index.html` appears to be published. Files such as `robots.txt`, `sitemap.xml` and `og-image.jpg` only help once they are deployed too.
+
 ## 🎯 Project Overview
 
 **Global Solutions Partner** builds automated appointment-generation systems that help businesses stop buying dead leads and start receiving qualified sales conversations. The website serves as the primary sales and information hub, converting visitors into booked discovery calls and pipeline brief requests.

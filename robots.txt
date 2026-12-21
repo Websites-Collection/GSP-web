@@ -1,0 +1,7 @@
+# Global Solution Partners - crawl rules for the production site.
+# Note: if Cloudflare "Managed robots.txt" is enabled for the domain, Cloudflare adds its own
+# AI-crawler rules on top of this file. Review them there if AI visibility matters to you.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.globalsolutionpartners.studio/sitemap.xml
