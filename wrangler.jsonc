@@ -1,14 +1,18 @@
 {
-  // Cloudflare Workers config for the GSP static site.
+  // Cloudflare Workers config for the GSP site.
   // The Worker name matches the existing "gsp-website" Worker that serves
   // solutionspartner.org (confirmed by the owner).
+  //
+  // The site files are embedded in the Worker script (see worker/src/index.js), so a
+  // deploy is a single script upload. The rules below bundle each import as text
+  // (HTML, XML, TXT) or as binary data (images, video).
   "name": "gsp-website",
+  "main": "worker/src/index.js",
   "compatibility_date": "2026-12-21",
-  "assets": {
-    // Serve the repository root; files listed in .assetsignore are not published.
-    "directory": ".",
-    "not_found_handling": "404-page"
-  },
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.xml", "**/*.txt"], "fallthrough": false },
+    { "type": "Data", "globs": ["**/*.mp4", "**/*.jpg"], "fallthrough": false }
+  ],
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
