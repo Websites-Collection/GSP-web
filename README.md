@@ -274,6 +274,13 @@ This site is optimized for deployment on:
 - **AWS Amplify**
 - Any Node.js-compatible hosting
 
+### Cloudflare Workers (current production host)
+
+The site is served by the `gsp-website` Worker. `worker/src/index.js` embeds the site files in the Worker script (the HTML, 404 page, `robots.txt`, `sitemap.xml`, the social image and the five card clips) and serves them with the same security headers as before, plus `Range` support for video. A deploy is a single script upload: `npx wrangler deploy`.
+
+- **Adding a file:** import it in `worker/src/index.js` and add it to the `ASSETS` map. Files that are not listed return the 404 page. The script has to stay under Cloudflare's size limit (3 MB compressed on the free plan; it is about 2.3 MB now).
+- **Automatic deploys:** `.github/workflows/deploy-cloudflare.yml` runs the same deploy on every push to `main`. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (permission: Workers Scripts, Edit) and `CLOUDFLARE_ACCOUNT_ID`. If the Cloudflare "Workers Builds" integration is also connected to this repository, disconnect it so only one of them deploys.
+
 ### Environment Variables
 ```
 NEXT_PUBLIC_FORM_ENDPOINT=your-form-api-endpoint
