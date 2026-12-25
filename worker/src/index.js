@@ -36,6 +36,10 @@ const ASSETS = new Map([
 
 // The first four match the headers the previous deployment of this Worker set on
 // every response (its _headers rules); X-Frame-Options is new.
+// www.solutionspartner.org redirects to the bare domain, keeping the path and query.
+const CANONICAL_HOST = "solutionspartner.org";
+const WWW_HOST = "www." + CANONICAL_HOST;
+
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -106,6 +110,18 @@ function serveAsset(request, asset) {
 
 export default {
   async fetch(request) {
+    const url = new URL(request.url);
+
+    if (url.hostname === WWW_HOST) {
+      const safe = request.method === "GET" || request.method === "HEAD";
+      return new Response(null, {
+        status: safe ? 301 : 308,
+        headers: withHeaders({
+          Location: `https://${CANONICAL_HOST}${url.pathname}${url.search}`,
+        }),
+      });
+    }
+
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method Not Allowed", {
         status: 405,
@@ -113,7 +129,6 @@ export default {
       });
     }
 
-    const url = new URL(request.url);
     let path = url.pathname;
     try {
       path = decodeURIComponent(path);
