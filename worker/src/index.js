@@ -7,6 +7,7 @@
 // To publish another file, import it below and add it to ASSETS. The `rules` in
 // wrangler.jsonc decide how each import is bundled (text or binary).
 
+import { handleContact } from "./contact.js";
 import indexHtml from "../../index.html";
 import notFoundHtml from "../../404.html";
 import robotsTxt from "../../robots.txt";
@@ -109,7 +110,7 @@ function serveAsset(request, asset) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.hostname === WWW_HOST) {
@@ -121,6 +122,8 @@ export default {
         }),
       });
     }
+
+    if (url.pathname === "/api/contact") return handleContact(request, env);
 
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method Not Allowed", {

@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.3.2/latin-600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.3.2/latin-800.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.globalsolutionpartners.studio/#organization","name":"Global Solution Partners","url":"https://www.globalsolutionpartners.studio/","description":"Agentic growth intelligence studio. Global Solution Partners identifies and maps high-intent prospects worldwide, executes personalized multi-channel outreach, qualification and appointment delivery across nine verticals: Real Estate, Cleaning Services, HVAC, Solar & Energy, Finance & Utilities, Broadband & Connectivity, Debt Solutions, Life Insurance and Solar Finance.","email":"briefs@globalsolutionpartners.studio","areaServed":["United Kingdom","United States"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"briefs@globalsolutionpartners.studio","availableLanguage":"English"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Global Prospect Identification & Mapping"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"High-Intent Signal Detection"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Multi-Channel Outreach Orchestration (Email, SMS, Voice)"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lead Qualification & Routing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Appointment Setting & Delivery"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Campaign Previews, Dashboards & Territory Intelligence Briefs"}}]},{"@type":"WebSite","@id":"https://www.globalsolutionpartners.studio/#website","url":"https://www.globalsolutionpartners.studio/","name":"Global Solution Partners","inLanguage":"en","publisher":{"@id":"https://www.globalsolutionpartners.studio/#organization"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.globalsolutionpartners.studio/#organization","name":"Global Solution Partners","url":"https://www.globalsolutionpartners.studio/","description":"Agentic growth intelligence studio. Global Solution Partners identifies and maps high-intent prospects worldwide, executes personalized multi-channel outreach, qualification and appointment delivery across nine verticals: Real Estate, Cleaning Services, HVAC, Solar & Energy, Finance & Utilities, Broadband & Connectivity, Debt Solutions, Life Insurance and Solar Finance.","email":"info@solutionspartner.org","areaServed":["United Kingdom","United States"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"info@solutionspartner.org","availableLanguage":"English"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Global Prospect Identification & Mapping"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"High-Intent Signal Detection"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Multi-Channel Outreach Orchestration (Email, SMS, Voice)"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lead Qualification & Routing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Appointment Setting & Delivery"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Campaign Previews, Dashboards & Territory Intelligence Briefs"}}]},{"@type":"WebSite","@id":"https://www.globalsolutionpartners.studio/#website","url":"https://www.globalsolutionpartners.studio/","name":"Global Solution Partners","inLanguage":"en","publisher":{"@id":"https://www.globalsolutionpartners.studio/#organization"}}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast does my pipeline activate?","acceptedAnswer":{"@type":"Answer","text":"Your free Intelligence Brief maps your vertical, territory and first 90-day pipeline within 48 hours. Average pipeline activation across clients is 48 hours from approval — campaigns go live as soon as you sign off the previews."}},{"@type":"Question","name":"Which verticals do you serve?","acceptedAnswer":{"@type":"Answer","text":"Nine: Real Estate, Cleaning Services, HVAC, Solar & Energy, Finance & Utilities, Broadband & Connectivity, Debt Solutions, Life Insurance and Solar Finance — the highest-intent vertical, pre-qualified and appointment-ready."}},{"@type":"Question","name":"Is the outreach compliant?","acceptedAnswer":{"@type":"Answer","text":"Yes. Data is verified, deduplicated and consent-checked. Regulated verticals like Debt Solutions run under compliant, consent-based outreach frameworks in both UK and US markets. Every campaign also passes a multi-gate review and sign-off by our compliance team before launch."}},{"@type":"Question","name":"How is this different from buying lead lists?","acceptedAnswer":{"@type":"Answer","text":"A list gives you names. Our agentic workflow identifies, contacts, qualifies and routes prospects — and every touchpoint is previewed before launch, so you see exactly who is being contacted and how."}},{"@type":"Question","name":"What exactly lands in my calendar?","acceptedAnswer":{"@type":"Answer","text":"Confirmed, qualified appointments with a full briefing on each prospect before the call — plus live dashboards, campaign previews and performance briefs from your Global Solution Partners desk."}},{"@type":"Question","name":"Are there long-term contracts?","acceptedAnswer":{"@type":"Answer","text":"No. No commitment and no headcount. You pay for a running pipeline and results, not promises — pause or scale verticals as you grow."}}]}
@@ -380,6 +380,9 @@ form.brief{background:var(--card);border:1px solid var(--line);border-radius:20p
 .f-field input,.f-field select,.f-field textarea{width:100%;background:rgba(4,11,28,.78);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);font-family:var(--font-b);font-size:.95rem;transition:border-color .3s,box-shadow .3s;outline:none}
 .f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(233,185,73,.14)}
 .f-field textarea{min-height:120px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f-status{margin:0;min-height:1.4em;font-size:.9rem;text-align:center;color:var(--muted-2)}
+.f-status.err{color:#ff9b9b}
 .f-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold-2) 50%),linear-gradient(135deg,var(--gold-2) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
 
 /* ---------- FOOTER ---------- */
@@ -1236,7 +1239,7 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
         <p>Tell us your vertical and territory. We'll map your first 90-day pipeline — no commitment, no jargon. Just a clear map of what your pipeline could look like, and how fast we can fill it.</p>
       </div>
       <div class="c-info">
-        <div class="c-row"><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9b949" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><div class="cl">Email</div><div class="cv">briefs@globalsolutionpartners.studio</div></div></div>
+        <div class="c-row"><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9b949" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><div class="cl">Email</div><div class="cv">info@solutionspartner.org</div></div></div>
         <div class="c-row"><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9b949" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.6 3 14.4 0 18-3-3.6-3-14.4 0-18z"/></svg></div><div><div class="cl">Markets</div><div class="cv">London, UK • New York, USA — worldwide coverage</div></div></div>
         <div class="c-row"><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9b949" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><div class="cl">Brief Delivery</div><div class="cv">Under 48 hours, Mon–Sat</div></div></div>
       </div>
@@ -1245,8 +1248,7 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
         <a class="btn btn-gold btn-sm" href="https://cal.com/global-solutions-partner.pages.dev/30min-copy" target="_blank" rel="noopener">Book a 30-minute call</a>
       </div>
     </div>
-    <!-- TODO(owner): this form does not send data anywhere - the submit handler only shows a confirmation message.
-         Connect it to a real endpoint (Formspree, Netlify Forms, HubSpot, etc.) or leads are lost. -->
+    <!-- The form posts to /api/contact (worker/src/contact.js), which emails info@solutionspartner.org. -->
 <form class="brief" id="briefForm" data-reveal>
       <div class="f-2">
         <div class="f-field"><label for="fName">Your Name</label><input id="fName" name="name" type="text" autocomplete="name" placeholder="Jane Broker" required></div>
@@ -1265,7 +1267,9 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
         </div>
       </div>
       <div class="f-field"><label for="fMsg">What does your current pipeline look like?</label><textarea id="fMsg" name="message" placeholder="e.g. Two advisors, mostly referral work, want 8–10 qualified appointments per month…" required></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="fWebsite">Leave this field empty</label><input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="btn btn-gold magnetic" id="submitBtn" style="width:100%">Request My Intelligence Brief →</button>
+      <p class="f-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
   <div class="wrap cal-wrap">
@@ -1691,13 +1695,38 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
 
   /* ---------- FORM ---------- */
   var form = q('#briefForm');
+  var formStatus = q('#formStatus');
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     var btn = q('#submitBtn'), old = btn.innerHTML;
-    btn.classList.add('sent');
-    btn.innerHTML = '✓ Brief Request Received — Pipeline Map Within 48h';
-    form.reset();
-    setTimeout(function(){ btn.innerHTML = old; btn.classList.remove('sent'); }, 4500);
+    if(btn.disabled) return;
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    btn.disabled = true;
+    btn.innerHTML = 'Sending…';
+    formStatus.className = 'f-status';
+    formStatus.textContent = '';
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(body){ return {ok: res.ok && body.ok, error: body.error}; });
+    }).catch(function(){
+      return {ok: false};
+    }).then(function(result){
+      btn.disabled = false;
+      if(result.ok){
+        form.reset();
+        btn.classList.add('sent');
+        btn.innerHTML = '✓ Brief Request Received — Pipeline Map Within 48h';
+        setTimeout(function(){ btn.innerHTML = old; btn.classList.remove('sent'); }, 6000);
+      } else {
+        btn.innerHTML = old;
+        formStatus.className = 'f-status err';
+        formStatus.textContent = (result.error || 'Something went wrong.') + ' You can also email info@solutionspartner.org.';
+      }
+    });
   });
 
   /* ---------- CARD MOTION CLIPS ----------
