@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.globalsolutionpartners.studio/sitemap.xml
+Sitemap: https://solutionspartner.org/sitemap.xml
