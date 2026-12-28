@@ -19,3 +19,8 @@ Everything is on one page, with sections for each topic. A free Intelligence Bri
 - [Request an Intelligence Brief](https://solutionspartner.org/#contact): form for your vertical and territory.
 - Email: info@solutionspartner.org
 - [Book a 30-minute call](https://cal.com/global-solutions-partner.pages.dev/30min-copy)
+
+## Policies
+
+- [Privacy Notice](https://solutionspartner.org/privacy): what personal information the site collects and your rights.
+- [Cookie Notice](https://solutionspartner.org/cookies): cookies and similar technologies used on the site.

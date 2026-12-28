@@ -10,6 +10,8 @@
 import { handleContact } from "./contact.js";
 import indexHtml from "../../index.html";
 import notFoundHtml from "../../404.html";
+import privacyHtml from "../../privacy.html";
+import cookiesHtml from "../../cookies.html";
 import robotsTxt from "../../robots.txt";
 import sitemapXml from "../../sitemap.xml";
 import ogImage from "../../public/images/og-image.jpg";
@@ -29,6 +31,8 @@ const MEDIA_CACHE = "public, max-age=86400";
 // path -> { body, type, cache }. A string body is text; an ArrayBuffer is binary.
 const ASSETS = new Map([
   ["/", { body: indexHtml, type: "text/html; charset=utf-8", cache: REVALIDATE }],
+  ["/privacy", { body: privacyHtml, type: "text/html; charset=utf-8", cache: REVALIDATE }],
+  ["/cookies", { body: cookiesHtml, type: "text/html; charset=utf-8", cache: REVALIDATE }],
   ["/robots.txt", { body: robotsTxt, type: "text/plain; charset=utf-8", cache: REVALIDATE }],
   ["/sitemap.xml", { body: sitemapXml, type: "application/xml; charset=utf-8", cache: REVALIDATE }],
   ["/llms.txt", { body: llmsTxt, type: "text/plain; charset=utf-8", cache: REVALIDATE }],
