@@ -8,14 +8,14 @@ The sections below describe the original product brief. **What is actually in th
 
 - `index.html` - the whole site (inline CSS, a small inline script, GSAP loaded from cdnjs, fonts from jsDelivr, images embedded as base64). There is no Next.js, React, Tailwind or build step, so `npm install` / `npm run dev` do not apply. To preview locally run `python3 -m http.server` in this folder.
 - `robots.txt`, `sitemap.xml`, `404.html` - crawl and error files for the production site.
-- `public/images/og-image.jpg` - 1200x630 social-share image referenced by the Open Graph / Twitter tags. (`design-reference.png`, `hero-skyline.jpg` and `logo-animation.mp4` in the same folder are not used by the page.)
-- Production domain: `https://www.globalsolutionpartners.studio/` (canonical). `CNAME` currently names `solutionspartner.org`, which serves the same page with a canonical pointing to the `.studio` host.
+- `public/images/og-image.jpg` - 1200x630 social-share image referenced by the Open Graph / Twitter tags. 
+- Production domain: `https://solutionspartner.org/` (served by the Cloudflare Worker in `worker/`; `www` redirects to it). `CNAME` and `.nojekyll` are leftovers from GitHub Pages hosting.
 
 **Open items**
 
-- The contact form does not send data anywhere yet (see the `TODO(owner)` comment above the form in `index.html`). Connect it to a form endpoint or CRM.
-- Social links in the footer and the Privacy / Terms / Cookies pages are placeholders.
-- Confirm how the production host is deployed: `solutionspartner.org/public/...` currently returns 404, so only `index.html` appears to be published. Files such as `robots.txt`, `sitemap.xml` and `og-image.jpg` only help once they are deployed too.
+- The contact form sends nothing until the contact-form work (`worker/src/contact.js`, `POST /api/contact`) is merged, deployed and the `RESEND_API_KEY` Worker secret is set.
+- The footer shows "Privacy • Terms • Cookies" as plain text: those pages do not exist yet and are needed now that the page loads Avina tracking.
+- Add the real social profile links to the footer when they exist (the placeholder icons were removed).
 
 ## 🎯 Project Overview
 
