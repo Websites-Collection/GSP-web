@@ -13,6 +13,10 @@ import notFoundHtml from "../../404.html";
 import robotsTxt from "../../robots.txt";
 import sitemapXml from "../../sitemap.xml";
 import ogImage from "../../public/images/og-image.jpg";
+import faviconSvg from "../../public/images/favicon.svg";
+import favicon48 from "../../public/images/favicon-48x48.png";
+import appleTouchIcon from "../../public/images/apple-touch-icon.png";
+import llmsTxt from "../../llms.txt";
 import stage01 from "../../public/videos/stage-01-prospect-map.mp4";
 import stage02 from "../../public/videos/stage-02-campaign.mp4";
 import stage03 from "../../public/videos/stage-03-funnel.mp4";
@@ -27,6 +31,11 @@ const ASSETS = new Map([
   ["/", { body: indexHtml, type: "text/html; charset=utf-8", cache: REVALIDATE }],
   ["/robots.txt", { body: robotsTxt, type: "text/plain; charset=utf-8", cache: REVALIDATE }],
   ["/sitemap.xml", { body: sitemapXml, type: "application/xml; charset=utf-8", cache: REVALIDATE }],
+  ["/llms.txt", { body: llmsTxt, type: "text/plain; charset=utf-8", cache: REVALIDATE }],
+  ["/favicon.svg", { body: faviconSvg, type: "image/svg+xml", cache: MEDIA_CACHE }],
+  ["/favicon-48x48.png", { body: favicon48, type: "image/png", cache: MEDIA_CACHE }],
+  ["/favicon.ico", { body: favicon48, type: "image/png", cache: MEDIA_CACHE }],
+  ["/apple-touch-icon.png", { body: appleTouchIcon, type: "image/png", cache: MEDIA_CACHE }],
   ["/public/images/og-image.jpg", { body: ogImage, type: "image/jpeg", cache: MEDIA_CACHE }],
   ["/public/videos/stage-01-prospect-map.mp4", { body: stage01, type: "video/mp4", cache: MEDIA_CACHE }],
   ["/public/videos/stage-02-campaign.mp4", { body: stage02, type: "video/mp4", cache: MEDIA_CACHE }],
