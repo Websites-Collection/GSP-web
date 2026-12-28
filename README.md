@@ -8,6 +8,7 @@ The sections below describe the original product brief. **What is actually in th
 
 - `index.html` - the whole site (inline CSS, a small inline script, GSAP loaded from cdnjs, fonts from jsDelivr, images embedded as base64). There is no Next.js, React, Tailwind or build step, so `npm install` / `npm run dev` do not apply. To preview locally run `python3 -m http.server` in this folder.
 - `robots.txt`, `sitemap.xml`, `404.html` - crawl and error files for the production site.
+- `llms.txt` - plain-text summary of the site for AI tools, built only from what is on the page. `public/images/favicon.svg`, `favicon-48x48.png` and `apple-touch-icon.png` are the icons; the Worker serves them at `/favicon.svg`, `/favicon.ico`, `/favicon-48x48.png` and `/apple-touch-icon.png` so crawlers can fetch them (a `data:` icon is not crawlable).
 - `public/images/og-image.jpg` - 1200x630 social-share image referenced by the Open Graph / Twitter tags. 
 - Production domain: `https://solutionspartner.org/` (served by the Cloudflare Worker in `worker/`; `www` redirects to it). `CNAME` and `.nojekyll` are leftovers from GitHub Pages hosting.
 

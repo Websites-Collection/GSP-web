@@ -10,8 +10,8 @@
   "main": "worker/src/index.js",
   "compatibility_date": "2026-12-21",
   "rules": [
-    { "type": "Text", "globs": ["**/*.html", "**/*.xml", "**/*.txt"], "fallthrough": false },
-    { "type": "Data", "globs": ["**/*.mp4", "**/*.jpg"], "fallthrough": false }
+    { "type": "Text", "globs": ["**/*.html", "**/*.xml", "**/*.txt", "**/*.svg"], "fallthrough": false },
+    { "type": "Data", "globs": ["**/*.mp4", "**/*.jpg", "**/*.png"], "fallthrough": false }
   ],
   // Contact form: at most 5 submissions a minute per visitor IP.
   "ratelimits": [
