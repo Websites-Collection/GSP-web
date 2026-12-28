@@ -14,8 +14,8 @@ The sections below describe the original product brief. **What is actually in th
 
 **Open items**
 
-- The contact form sends nothing until the contact-form work (`worker/src/contact.js`, `POST /api/contact`) is merged, deployed and the `RESEND_API_KEY` Worker secret is set.
-- The footer shows "Privacy • Terms • Cookies" as plain text: those pages do not exist yet and are needed now that the page loads Avina tracking.
+- `/privacy` and `/cookies` exist (`privacy.html`, `cookies.html`). "Terms" in the footer is still plain text with no page. The site has no cookie consent banner yet, and the Avina tracking cookies load on page view; the notices say so.
+- Add the controller's registered company name, address and (for UK) ICO registration number to the Privacy Notice once known.
 - Add the real social profile links to the footer when they exist (the placeholder icons were removed).
 
 ## 🎯 Project Overview

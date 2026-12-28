@@ -387,6 +387,10 @@ form.brief{background:var(--card);border:1px solid var(--line);border-radius:20p
 .f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(233,185,73,.14)}
 .f-field textarea{min-height:120px;resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f-note{margin:0;text-align:center;font-size:.82rem;color:var(--muted-2)}
+.f-note a{color:var(--gold-2)}
+.f-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.f-bottom a:hover{color:var(--gold-2)}
 .f-status{margin:0;min-height:1.4em;font-size:.9rem;text-align:center;color:var(--muted-2)}
 .f-status.err{color:#ff9b9b}
 .f-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold-2) 50%),linear-gradient(135deg,var(--gold-2) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
@@ -402,7 +406,7 @@ footer{background:var(--navy-950);border-top:1px solid var(--line);padding:70px 
 .socials{display:flex;gap:10px}
 .socials a{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:border-color .3s,color .3s,transform .3s}
 .socials a:hover{border-color:var(--gold-2);color:var(--gold-2);transform:translateY(-4px)}
-.f-bottom{border-top:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted-2);font-size:.82rem}
+.f-bottom{border-top:1px solid var(--line);padding:22px 72px 22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted-2);font-size:.82rem}
 
 /* ---------- LIGHTBOX / MISC ---------- */
 #lightbox{position:fixed;inset:0;z-index:1500;background:rgba(2,6,16,.92);backdrop-filter:blur(14px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
@@ -1313,6 +1317,7 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
       <div class="f-field"><label for="fMsg">What does your current pipeline look like?</label><textarea id="fMsg" name="message" placeholder="e.g. Two advisors, mostly referral work, want 8–10 qualified appointments per month…" required></textarea></div>
       <div class="hp" aria-hidden="true"><label for="fWebsite">Leave this field empty</label><input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="btn btn-gold magnetic" id="submitBtn" style="width:100%">Request My Intelligence Brief →</button>
+      <p class="f-note">We use these details to reply to you. See our <a href="/privacy">Privacy Notice</a> and <a href="/cookies">Cookie Notice</a>.</p>
       <p class="f-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -1417,7 +1422,7 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
     </div>
     <div class="f-bottom">
       <span>© <span id="year">2026</span> Global Solution Partners — Partnering with Local &amp; International Businesses. All rights reserved.</span>
-      <span>Privacy • Terms • Cookies</span>
+      <span><a href="/privacy">Privacy</a> • Terms • <a href="/cookies">Cookies</a></span>
     </div>
   </div>
 </footer>
