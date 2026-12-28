@@ -38,7 +38,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.globalsolutionpartners.studio/#organization","name":"Global Solution Partners","url":"https://www.globalsolutionpartners.studio/","description":"Agentic growth intelligence studio. Global Solution Partners identifies and maps high-intent prospects worldwide, executes personalized multi-channel outreach, qualification and appointment delivery across nine verticals: Real Estate, Cleaning Services, HVAC, Solar & Energy, Finance & Utilities, Broadband & Connectivity, Debt Solutions, Life Insurance and Solar Finance.","email":"briefs@globalsolutionpartners.studio","areaServed":["United Kingdom","United States"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"briefs@globalsolutionpartners.studio","availableLanguage":"English"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Global Prospect Identification & Mapping"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"High-Intent Signal Detection"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Multi-Channel Outreach Orchestration (Email, SMS, Voice)"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lead Qualification & Routing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Appointment Setting & Delivery"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Campaign Previews, Dashboards & Territory Intelligence Briefs"}}]},{"@type":"WebSite","@id":"https://www.globalsolutionpartners.studio/#website","url":"https://www.globalsolutionpartners.studio/","name":"Global Solution Partners","inLanguage":"en","publisher":{"@id":"https://www.globalsolutionpartners.studio/#organization"}}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast does my pipeline activate?","acceptedAnswer":{"@type":"Answer","text":"Your free Intelligence Brief maps your vertical, territory and first 90-day pipeline within 48 hours. Average pipeline activation across clients is 48 hours from approval — campaigns go live as soon as you sign off the previews."}},{"@type":"Question","name":"Which verticals do you serve?","acceptedAnswer":{"@type":"Answer","text":"Nine: Real Estate, Cleaning Services, HVAC, Solar & Energy, Finance & Utilities, Broadband & Connectivity, Debt Solutions, Life Insurance and Solar Finance — the highest-intent vertical, pre-qualified and appointment-ready."}},{"@type":"Question","name":"Is the outreach compliant?","acceptedAnswer":{"@type":"Answer","text":"Yes. Data is verified, deduplicated and consent-checked. Regulated verticals like Debt Solutions run under compliant, consent-based outreach frameworks in both UK and US markets. Every campaign also passes a multi-gate review and sign-off by our compliance team before launch."}},{"@type":"Question","name":"How is this different from buying lead lists?","acceptedAnswer":{"@type":"Answer","text":"A list gives you names. Our agentic workflow identifies, contacts, qualifies and routes prospects — and every touchpoint is previewed before launch, so you see exactly who is being contacted and how."}},{"@type":"Question","name":"What exactly lands in my calendar?","acceptedAnswer":{"@type":"Answer","text":"Confirmed, qualified appointments with a full briefing on each prospect before the call — plus live dashboards, campaign previews and performance briefs from your Global Solution Partners desk."}},{"@type":"Question","name":"Are there long-term contracts?","acceptedAnswer":{"@type":"Answer","text":"No. No commitment and no headcount. You pay for a running pipeline and results, not promises — pause or scale verticals as you grow."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast does my pipeline activate?","acceptedAnswer":{"@type":"Answer","text":"Your free Intelligence Brief maps your vertical, territory and first 90-day pipeline within 48 hours. Average pipeline activation across clients is 48 hours from approval — campaigns go live as soon as you sign off the previews."}},{"@type":"Question","name":"Which verticals do you serve?","acceptedAnswer":{"@type":"Answer","text":"Nine: Real Estate, Cleaning Services, HVAC, Solar & Energy, Finance & Utilities, Broadband & Connectivity, Debt Solutions, Life Insurance and Solar Finance — the highest-intent vertical, pre-qualified and appointment-ready."}},{"@type":"Question","name":"Is the outreach compliant?","acceptedAnswer":{"@type":"Answer","text":"Yes. Data is verified, deduplicated and consent-checked. Regulated verticals like Debt Solutions run under compliant, consent-based outreach frameworks in both UK and US markets. Every campaign also passes a multi-gate review and sign-off by our compliance team before launch."}},{"@type":"Question","name":"How is this different from buying lead lists?","acceptedAnswer":{"@type":"Answer","text":"A list gives you names. Our agentic workflow identifies, contacts, qualifies and routes prospects — and every touchpoint is previewed before launch, so you see exactly who is being contacted and how."}},{"@type":"Question","name":"What exactly lands in my calendar?","acceptedAnswer":{"@type":"Answer","text":"Confirmed, qualified appointments with a full briefing on each prospect before the call — plus live dashboards, campaign previews and performance briefs from your Global Solution Partners desk."}},{"@type":"Question","name":"Are there long-term contracts?","acceptedAnswer":{"@type":"Answer","text":"No. No commitment and no headcount. You pay for a running pipeline and results, not promises — pause or scale verticals as you grow."}},{"@type":"Question","name":"Which markets do you cover?","acceptedAnswer":{"@type":"Answer","text":"We operate from London, UK and New York, USA, with worldwide coverage. Tell us your vertical and territory in the brief and we map the pipeline for that market."}},{"@type":"Question","name":"How do I get started?","acceptedAnswer":{"@type":"Answer","text":"Request your free Intelligence Brief with your vertical and territory, or book a 30-minute call if you would rather talk it through. Your pipeline map arrives within 48 hours, with no commitment."}}]}
 </script>
 <style>
 :root{
@@ -364,6 +364,10 @@ body.menu-open #menuBtn span:nth-child(3){transform:translateY(-7px) rotate(-45d
 .faq-item.open .fx{transform:rotate(45deg);background:rgba(233,185,73,.15)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
 .faq-a p{padding:0 26px 24px;color:var(--muted);font-size:.94rem}
+.faq-intro{margin-top:14px}
+.faq-more{max-width:840px;margin:36px auto 0;text-align:center}
+.faq-more p{color:var(--muted);margin-bottom:18px}
+.faq-more-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
 /* ---------- CONTACT ---------- */
 #contact{background:radial-gradient(900px 500px at 85% 10%,rgba(30,86,214,.14),transparent 60%)}
@@ -492,6 +496,26 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
 }
 </style>
 <noscript><style>#preloader{display:none!important}</style></noscript>
+<!-- Avina web tracking (session + form tracking). Loads asynchronously from cdn.jsdelivr.net; the site sets no Content-Security-Policy, so nothing else is needed. -->
+<script>
+(function (m,e,s,h,a,i,c) {
+    m[a] = m[a] || function () {
+        (m[a].q = m[a].q || []).push(arguments);
+    };
+    var o = document.createElement(s);
+    o.type = 'text/javascript';
+    o.id = 'mesh-analytics-sdk';
+    o.async = true;
+    o.src = h;
+    o.setAttribute("data-mesh-sdk", i);
+    o.setAttribute("data-mesh-sdk-attributes", JSON.stringify(c));
+    var x = document.getElementsByTagName(s)[0];
+    x.parentNode.insertBefore(o, x);
+})(window,document,'script',
+    'https://cdn.jsdelivr.net/npm/@mesh-interactive/mesh-sdk@latest/dist/umd/index.js','mesh',
+    'd78a9c6733e4bb0c8f3c35147b7c58ad',
+    {track:{session: true, forms: true}});
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -1196,6 +1220,7 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
     <div class="sec-head" style="text-align:center" data-reveal>
       <div class="eyebrow" style="justify-content:center">Answers, Up Front</div>
       <h2>Frequently Asked <span class="gold-text">Questions</span></h2>
+      <p class="faq-intro" style="margin-left:auto;margin-right:auto">Straight answers on how your pipeline gets built, which markets and verticals we cover, how outreach stays compliant and what you get in your calendar. Tap a question to open the answer.</p>
     </div>
     <div class="faq-shell">
       <div class="faq-item" data-reveal>
@@ -1222,6 +1247,22 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
         <button class="faq-q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">Are there long-term contracts?<span class="fx" aria-hidden="true">+</span></button>
         <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>No. No commitment and no headcount. You pay for a running pipeline and results, not promises — pause or scale verticals as you grow.</p></div>
       </div>
+      <div class="faq-item" data-reveal>
+        <button class="faq-q" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">Which markets do you cover?<span class="fx" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>We operate from London, UK and New York, USA, with worldwide coverage. Tell us your vertical and territory in the brief and we map the pipeline for that market.</p></div>
+      </div>
+      <div class="faq-item" data-reveal>
+        <button class="faq-q" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">How do I get started?<span class="fx" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>Request your free Intelligence Brief in the <a href="#contact">form below</a> with your vertical and territory, or book a 30-minute call if you would rather talk it through. Your pipeline map arrives within 48 hours, with no commitment.</p></div>
+      </div>
+    </div>
+    <div class="faq-more" data-reveal>
+      <p>Still have a question? Send us your vertical and territory, or talk it through on a 30-minute call.</p>
+      <div class="faq-more-actions">
+        <a class="btn btn-gold btn-sm" href="#contact">Request My Intelligence Brief</a>
+        <a class="btn btn-ghost btn-sm" href="https://cal.com/global-solutions-partner.pages.dev/30min-copy" target="_blank" rel="noopener"
+           data-cal-link="global-solutions-partner.pages.dev/30min-copy" data-cal-namespace="30min-copy" data-cal-config='{"layout":"month_view","theme":"dark","useSlotsViewOnSmallScreen":"true"}'>Book a 30-minute call</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1242,7 +1283,8 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
       </div>
       <div class="book-call" data-reveal>
         <p>Prefer to talk it through? Book a 30-minute call.</p>
-        <a class="btn btn-gold btn-sm" href="https://cal.com/global-solutions-partner.pages.dev/30min-copy" target="_blank" rel="noopener">Book a 30-minute call</a>
+        <a class="btn btn-gold btn-sm" id="bookCall" href="https://cal.com/global-solutions-partner.pages.dev/30min-copy" target="_blank" rel="noopener"
+           data-cal-link="global-solutions-partner.pages.dev/30min-copy" data-cal-namespace="30min-copy" data-cal-config='{"layout":"month_view","theme":"dark","useSlotsViewOnSmallScreen":"true"}'>Book a 30-minute call</a>
       </div>
     </div>
     <!-- TODO(owner): this form does not send data anywhere - the submit handler only shows a confirmation message.
@@ -1273,7 +1315,7 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
       <div class="eyebrow">Prefer a call?</div>
       <h3 style="font-size:1.5rem;font-weight:800;margin-top:10px">Pick a time that suits you.</h3>
     </div>
-<!-- Cal inline embed code begins -->
+<!-- Cal inline embed + element-click (popup) embed share one setup -->
 <div class="cal-inline" id="my-cal-inline-30min-copy"></div>
 <script type="text/javascript">
   /* The Cal.com embed script is only fetched when the calendar is close to the viewport. */
@@ -1286,6 +1328,9 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
       Cal.config = Cal.config || {};
       Cal.config.forwardQueryParams = true;
 
+      // Settings from the element-click embed (the "Book a 30-minute call" button opens a popup).
+      Cal.ns["30min-copy"]("ui", {"hideEventTypeDetails":true,"layout":"month_view","theme":"dark"});
+
       Cal.ns["30min-copy"]("inline", {
         elementOrSelector:"#my-cal-inline-30min-copy",
         config: {"layout":"month_view","theme":"dark"},
@@ -1293,12 +1338,24 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
       });
     }
     var el = document.getElementById('my-cal-inline-30min-copy');
+    // Load Cal as soon as someone reaches for the button, so the popup is ready when they click.
+    var btns = document.querySelectorAll('[data-cal-link]');
+    Array.prototype.forEach.call(btns, function(btn){
+      ['pointerenter','focus','touchstart'].forEach(function(ev){ btn.addEventListener(ev, startCal, {once:true, passive:true}); });
+    });
+    // Once Cal is ready it opens the popup itself, so stop the link from also opening a new tab.
+    // Before that (slow network, no JavaScript) the link still opens the booking page in a new tab.
+    Array.prototype.forEach.call(btns, function(btn){
+      btn.addEventListener('click', function(ev){
+        if(window.Cal && window.Cal.loaded && window.Cal.ns && window.Cal.ns['30min-copy']) ev.preventDefault();
+      });
+    });
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(en, o){ if(en[0].isIntersecting){ o.disconnect(); startCal(); } }, {rootMargin:'600px'}).observe(el);
     } else { window.addEventListener('load', startCal); }
   })();
 </script>
-<!-- Cal inline embed code ends -->
+<!-- Cal embed code ends -->
   </div>
 </section>
 </main>
