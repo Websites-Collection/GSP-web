@@ -1,22 +1,154 @@
-# Global Solutions Partner Website
+# Global Solution Partners website
 
-A premium, high-converting B2B appointment-generation platform built with modern web technologies and sophisticated motion design. This site positions Global Solutions Partner as a specialized appointment-generation system for financial advisors, retirement professionals, pension review specialists, and selected service businesses across the US and UK.
+The marketing site for **Global Solution Partners (GSP)**, an appointment and lead-generation agency working in the UK and the US. Live at **https://solutionspartner.org/** (`www` redirects to it).
 
-## ⚠️ Current implementation (read this first)
+<p align="center"><img src="docs/images/site-hero-desktop.jpg" alt="Hero section of the Global Solution Partners website" width="900"></p>
 
-The sections below describe the original product brief. **What is actually in this repository today** is a single, self-contained static page:
+## What is in this repository
 
-- `index.html` - the whole site (inline CSS, a small inline script, GSAP loaded from cdnjs, fonts from jsDelivr, images embedded as base64). There is no Next.js, React, Tailwind or build step, so `npm install` / `npm run dev` do not apply. To preview locally run `python3 -m http.server` in this folder.
-- `robots.txt`, `sitemap.xml`, `404.html` - crawl and error files for the production site.
-- `llms.txt` - plain-text summary of the site for AI tools, built only from what is on the page. `public/images/favicon.svg`, `favicon-48x48.png` and `apple-touch-icon.png` are the icons; the Worker serves them at `/favicon.svg`, `/favicon.ico`, `/favicon-48x48.png` and `/apple-touch-icon.png` so crawlers can fetch them (a `data:` icon is not crawlable).
-- `public/images/og-image.jpg` - 1200x630 social-share image referenced by the Open Graph / Twitter tags. 
-- Production domain: `https://solutionspartner.org/` (served by the Cloudflare Worker in `worker/`; `www` redirects to it). `CNAME` and `.nojekyll` are leftovers from GitHub Pages hosting.
+A single static page plus a small Cloudflare Worker that serves it. There is no Next.js, React, Tailwind or build step, so `npm install` and `npm run dev` do not apply.
 
-**Open items**
+| Path | What it is |
+| --- | --- |
+| `index.html` | The whole site: inline CSS and JavaScript, images embedded as base64, GSAP from cdnjs, fonts from jsDelivr. Also holds the contact form, the Cal.com booking embeds, the FAQ and the cookie consent banner. |
+| `privacy.html`, `cookies.html` | Privacy Notice (`/privacy`) and Cookie Notice (`/cookies`). |
+| `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt` | Error page, crawl rules, sitemap, and a plain-text summary of the site for AI tools (built only from facts on the page). |
+| `public/images/` | `og-image.jpg` (1200x630 share image), `favicon.svg`, `favicon-48x48.png`, `apple-touch-icon.png`. |
+| `public/videos/` | Five short clips used on the page. |
+| `worker/src/index.js` | The Worker. It embeds the files above in the script, serves them with security headers and `Range` support for video, redirects `www` to the apex domain, and returns the 404 page for anything not listed. |
+| `worker/src/contact.js` | `POST /api/contact`, the contact form back end. |
+| `wrangler.jsonc` | Worker config: name `gsp-website`, file bundling rules, the contact-form rate limiter, observability. |
+| `.github/workflows/deploy-cloudflare.yml` | Deploys on every push to `main` (needs two repository secrets, see Deploy). |
+| `CNAME`, `.nojekyll` | Leftovers from GitHub Pages hosting; harmless. |
 
-- `/privacy` and `/cookies` exist (`privacy.html`, `cookies.html`). "Terms" in the footer is still plain text with no page. The site has no cookie consent banner yet, and the Avina tracking cookies load on page view; the notices say so.
-- Add the controller's registered company name, address and (for UK) ICO registration number to the Privacy Notice once known.
-- Add the real social profile links to the footer when they exist (the placeholder icons were removed).
+Served routes: `/`, `/privacy`, `/cookies`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, the favicon files, `/public/images/og-image.jpg`, the five `/public/videos/*.mp4` files and `POST /api/contact`. `/index.html` redirects to `/`. A file that is not imported in `worker/src/index.js` returns the 404 page.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  V["Visitor's browser"] -->|"HTTPS"| CF["Cloudflare edge<br/>solutionspartner.org"]
+  CF --> W["Worker gsp-website<br/>site files embedded in the script"]
+  W -->|"pages, robots, sitemap,<br/>llms.txt, images, video"| V
+  V -->|"POST /api/contact"| W
+  W -->|"origin, size, honeypot and<br/>rate-limit checks"| R["Resend API"]
+  R --> M["info@solutionspartner.org<br/>(Resend Receiving inbox)"]
+  V -.->|"booking calendar"| C["Cal.com"]
+  V -.->|"only after Accept"| A["Avina tracking"]
+  V -.->|"fonts, animation library"| CDN["jsDelivr / cdnjs"]
+```
+
+### Cookie consent flow
+
+```mermaid
+flowchart TD
+  L["Page loads"] --> S{"Saved choice,<br/>less than 12 months old?"}
+  S -->|"Accepted"| A["Load Avina"]
+  S -->|"Declined"| N["Avina stays off<br/>mesh-* cookies deleted"]
+  S -->|"None"| G{"Global Privacy<br/>Control sent?"}
+  G -->|"Yes"| N
+  G -->|"No"| B["Show banner"]
+  B -->|"Accept"| A
+  B -->|"Decline or no answer"| N
+  F["Footer: Cookie settings"] --> B
+```
+
+## Run it locally
+
+```bash
+npx wrangler dev --local     # serves the Worker, so /privacy, /cookies, the headers and /api/contact all behave as in production
+python3 -m http.server       # static preview of index.html only; use /privacy.html and /cookies.html for the notices
+```
+
+The contact form cannot be tested end to end locally: it only accepts requests whose `Origin` is `https://solutionspartner.org`, and it needs a `RESEND_API_KEY` secret.
+
+## Deploy
+
+```bash
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npx wrangler deploy
+```
+
+A deploy is one script upload, because the files are embedded in the Worker. New versions can take a minute or two to reach every edge location, so a page may briefly show old and new versions.
+
+- **Adding a file:** import it in `worker/src/index.js` and add it to the `ASSETS` map. The script must stay under Cloudflare's size limit (3 MB compressed on the free plan; it is about 2.3 MB now).
+- **GitHub Actions:** `deploy-cloudflare.yml` runs the same deploy on pushes to `main`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` (permission: Workers Scripts, Edit) and `CLOUDFLARE_ACCOUNT_ID`. Without them the job fails at its first step, which is harmless if you deploy another way.
+- **Cloudflare Workers Builds:** the dashboard integration (`gsp-website`, `partnerworker`) currently fails on every commit with "Preview creation failed: Authentication error". The build token has to be reselected under Worker, Settings, Builds. If both this and the GitHub Action are active, disconnect one so only one deploys.
+- **Cloudflare extras:** Cloudflare's managed `robots.txt` adds rules that block AI training crawlers on top of ours, and Cloudflare injects a `/.webmcp/bridge.js` script into the served HTML. Neither comes from this repo; both can be switched off in the Cloudflare dashboard.
+
+## Contact form
+
+`POST /api/contact` (`worker/src/contact.js`) emails each brief request to `info@solutionspartner.org` through Resend, with the visitor's address as `Reply-To`.
+
+- Fields: name, work email, vertical, territory, message. A hidden honeypot field (`website`) silently discards bot submissions.
+- Checks: request must come from `https://solutionspartner.org`, JSON only, body up to 16 KB, field length limits and an email check, and 5 submissions a minute per IP (`CONTACT_LIMITER`).
+- Secret: `RESEND_API_KEY`, a Resend key that can send from `solutionspartner.org`. Set it with `npx wrangler secret put RESEND_API_KEY`. Without it the endpoint returns 503.
+- Where mail lands: the domain's MX record points at Resend's receiving service, so mail to `info@solutionspartner.org` is stored in Resend (Emails, Receiving) rather than in a mailbox, unless forwarding is set up.
+
+## Booking calendar
+
+The inline calendar and both "Book a 30-minute call" buttons use Cal.com (`global-solutions-partner.pages.dev/30min-copy`, namespace `30min-copy`, dark theme). The embed script loads lazily when the calendar nears the viewport or on first interaction with a booking button. If it has not loaded, the buttons fall back to opening the booking page in a new tab.
+
+## Privacy, cookies and third parties
+
+| Service | What it does here |
+| --- | --- |
+| Cloudflare | Hosts and delivers the site (Worker, DNS, security). |
+| Resend | Sends the contact form and receives mail for `info@solutionspartner.org`. |
+| Cal.com | Booking calendar; may set its own cookies. Loads without consent. |
+| Avina | Visitor and form tracking. Loads **only after the visitor accepts** the cookie banner. |
+| jsDelivr, cdnjs | Fonts and the GSAP animation library. |
+
+- **Consent banner (`index.html`):** Accept and Decline carry equal weight. The choice is kept in `localStorage` under `gsp-cookie-choice` for 12 months. The footer's "Cookie settings" button (or `/#cookie-settings`) reopens it. Global Privacy Control counts as a decline unless the visitor presses Accept. Switching from Accept to Decline deletes the `mesh-*` cookies and reloads the page.
+- **What Avina does once accepted:** sets the `mesh-visitor-id` cookie (30 days), sends visit and form data to Avina, looks up the IP address through `api.ipify.org` for browsers not set to a European time zone, and can load third-party visitor-identification scripts if that is enabled in the Avina account. Both notices describe this; update them if the tracking setup changes.
+- The site itself sets no cookies.
+
+## SEO notes
+
+- Canonical, Open Graph and JSON-LD (Organization, WebSite, FAQPage with eight questions) all point to `https://solutionspartner.org/`.
+- The page is large (about 1.7 MB) because images are embedded as base64. Moving them to files would help load time and is the biggest remaining SEO item.
+- Everything is on one page, which limits the search topics the site can rank for. Per-vertical pages would be the next step.
+
+## Screenshots
+
+Captured from the live site on 29 December 2026.
+
+| Desktop | |
+| --- | --- |
+| ![Capabilities section](docs/images/site-capabilities-desktop.jpg) | ![Compliance section](docs/images/site-compliance-desktop.jpg) |
+| Capabilities: the two engines | Compliance |
+| ![FAQ section](docs/images/site-faq-desktop.jpg) | ![Contact form and booking](docs/images/site-contact-desktop.jpg) |
+| FAQ (opens to eight questions) | Contact form, with the privacy note under the button |
+
+| Cookie consent banner | Mobile |
+| --- | --- |
+| ![Cookie consent banner on desktop](docs/images/consent-banner-desktop.jpg) | <img src="docs/images/consent-banner-mobile.jpg" alt="Cookie consent banner on a phone" width="260"> |
+| First visit: Accept and Decline, tracking off until Accept | Same banner on a phone, with the hero page behind it |
+
+| Privacy Notice | Cookie Notice |
+| --- | --- |
+| ![Privacy Notice page](docs/images/privacy-notice.jpg) | ![Cookie Notice page](docs/images/cookie-notice.jpg) |
+
+## Open items
+
+- "Terms" in the footer is plain text; there is no Terms page.
+- Add the controller's registered company name, address and (for the UK) ICO registration number to the Privacy Notice once known; retention periods are only described in general terms.
+- The Cal.com calendar loads without consent (see above); gating it behind a click or consent is possible.
+- Add real social profile links to the footer when they exist (the placeholder icons were removed).
+- Fix the Cloudflare Workers Builds token (see Deploy) and decide whether to keep the GitHub Action, the dashboard builds, or direct `wrangler deploy`.
+- Several figures on the page (for example results and client claims) are unverified marketing copy; confirm them before relying on them.
+
+## Checks before you ship
+
+- `npx wrangler dev --local`, then load `/`, `/privacy`, `/cookies`, an unknown path (404) and confirm the footer links work.
+- With cookies cleared: the banner shows, nothing from Avina loads before a choice, Accept loads it, Decline keeps it off and survives a reload.
+- Submit the contact form once and confirm the message arrives (Resend, Emails, Receiving).
+- Check the page at 390 px and 1280 px wide for horizontal scrolling, and tab through the banner and form by keyboard.
+
+---
+
+# Original product brief (historical)
+
+The sections below are the original brief and design intent for the site. They are kept for reference and are **not** a description of the current code: the form fields, tech stack and some copy have changed.
 
 ## 🎯 Project Overview
 
@@ -28,28 +160,6 @@ The sections below describe the original product brief. **What is actually in th
 - Specialized expertise in retirement-focused financial professionals, pension review specialists, and teachers retirement markets
 - Expanding UK services for retirement advisers and pension specialists
 - Growth expansion into HVAC, cleaning, roofing, and real estate businesses
-
-## 🏗️ Architecture & Technology Stack
-
-### Frontend Framework
-- **React / Next.js** – Component-based architecture with server-side rendering
-- **TypeScript** – Type-safe development
-- **Tailwind CSS** – Utility-first styling with responsive design
-
-### Animation & Motion
-- **Framer Motion** – Smooth page transitions and component animations
-- **Remotion-inspired logic** – Timeline-based animated sequences for lead pipeline visualization
-- **CSS animations** – Performance-optimized transitions and keyframes
-
-### Performance & SEO
-- **Next.js Image Optimization** – Automatic image processing and responsive serving
-- **Semantic HTML** – Proper heading hierarchy and structural markup
-- **Open Graph & Meta tags** – Rich preview support across platforms
-- **Mobile-first responsive design** – Optimized for desktop, tablet, and mobile
-
-### Form & Data
-- **Form validation** – Client-side validation with server-side confirmation
-- **CRM integration ready** – Structured data for CRM workflows and automation
 
 ## 📄 Page Structure
 
@@ -161,190 +271,18 @@ The sections below describe the original product brief. **What is actually in th
 - Premium button hover effects (glow, scale, color shift)
 - No cheesy or distracting bouncing
 
-## 🔧 Installation & Setup
-
-### Prerequisites
-- Node.js 16+ 
-- npm or yarn package manager
-
-### Get Started
-
-```bash
-# Clone the repository
-git clone https://github.com/Websites-Collection/GSP-web.git
-cd GSP-web
-
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-```
-
-## 📁 Project Structure
-
-```
-GSP-web/
-├── public/
-│   ├── logo.svg              # Global Solutions Partner logo (unmodified)
-│   ├── background.jpg        # Background asset (unmodified)
-│   └── assets/              # Additional images and SVGs
-├── src/
-│   ├── components/
-│   │   ├── Hero/            # Hero section with dashboard animation
-│   │   ├── Problem/         # Problem positioning section
-│   │   ├── Solution/        # 5-step solution process
-│   │   ├── Offers/          # Pricing/offers section
-│   │   ├── Industries/      # Industries served
-│   │   ├── Metrics/         # Animated metrics counters
-│   │   ├── Reporting/       # Sample dashboard
-│   │   ├── WhyUs/           # Differentiators
-│   │   ├── FAQ/             # Frequently asked questions
-│   │   ├── CTA/             # Final call-to-action
-│   │   ├── Navigation/      # Header and nav components
-│   │   └── Form/            # Pipeline brief request form
-│   ├── pages/
-│   │   ├── index.tsx        # Main landing page
-│   │   ├── _app.tsx         # App wrapper with providers
-│   │   └── _document.tsx    # Document head for SEO
-│   ├── styles/
-│   │   ├── globals.css      # Global styles and animations
-│   │   └── animations.css   # Keyframe animations
-│   └── utils/
-│       ├── animations.ts    # Framer Motion configs
-│       └── seo.ts           # SEO helpers
-├── next.config.js           # Next.js configuration
-├── tailwind.config.js        # Tailwind CSS configuration
-├── tsconfig.json             # TypeScript configuration
-└── package.json              # Dependencies and scripts
-```
-
-## 🚀 Performance & Optimization
-
-- **Image Optimization** – Automatic responsive images with Next.js
-- **Code Splitting** – Route-based component lazy loading
-- **Animation Performance** – GPU-accelerated transforms and opacity changes
-- **Mobile Optimization** – Touch-friendly interactions and fast load times
-- **SEO Ready** – Semantic HTML, structured data, meta tags
-
-## 🔍 SEO Configuration
-
-### Meta Tags
-- **Title:** Global Solutions Partner | Appointment Generation Systems for Financial Advisors, Retirement Professionals & Service Businesses
-- **Description:** Global Solutions Partner helps financial advisors, retirement specialists, pension review professionals, real estate businesses, and service companies generate qualified appointments through verified prospect data, outreach workflows, qualification, and calendar booking across the US and UK.
-- **Open Graph Tags** – For social media sharing
-- **Canonical URLs** – To prevent duplicate content issues
-
-### Structured Data
-- Schema.org markup for organization and services
-- Proper heading hierarchy (H1 → H2 → H3)
-- Semantic HTML elements
-
 ## 📋 Brand Guidelines (Non-Negotiable)
 
 ✅ **Logo** – Remains unmodified from original  
 ✅ **Background** – Kept exactly as provided  
 ✅ **Brand Voice** – Premium B2B, serious, discipline-focused  
 ✅ **Tone** – No hype, no fake promises, transparent results  
-✅ **Positioning** – Full-stack appointment generation, not lead resale  
-
-## 🎯 Key Features
-
-- ✨ Smooth, purposeful animations (Hyperframe / Remotion style)
-- 📱 Fully responsive across all devices
-- ⚡ Fast page load times and optimized assets
-- 🔗 CRM-ready data structure
-- 📊 Real metrics and honest reporting
-- 🌍 Support for US and UK markets
-- 🏢 Industry-specific positioning
-- 📝 Clear value proposition within 5 seconds
-- 🎨 Premium, modern design system
-- ♿ Semantic HTML and accessibility
-
-## 🔗 Deployment
-
-This site is optimized for deployment on:
-- **Vercel** (recommended for Next.js)
-- **Netlify**
-- **AWS Amplify**
-- Any Node.js-compatible hosting
-
-### Cloudflare Workers (current production host)
-
-The site is served by the `gsp-website` Worker. `worker/src/index.js` embeds the site files in the Worker script (the HTML, 404 page, `robots.txt`, `sitemap.xml`, the social image and the five card clips) and serves them with the same security headers as before, plus `Range` support for video. A deploy is a single script upload: `npx wrangler deploy`.
-
-- **`www` redirect:** requests to `www.solutionspartner.org` get a 301 to `https://solutionspartner.org` with the path and query kept (308 for non-GET methods).
-- **Contact form:** `POST /api/contact` (`worker/src/contact.js`) emails each brief request to `info@solutionspartner.org` through Resend. It needs one Worker secret, `RESEND_API_KEY` (a Resend key that can send from `solutionspartner.org`; set it with `npx wrangler secret put RESEND_API_KEY`). It checks the request comes from `https://solutionspartner.org`, validates the fields, ignores submissions that fill a hidden honeypot field, and allows 5 submissions a minute per IP. Replies go to the visitor's address (`Reply-To`). Note: the domain's MX record points at Resend's receiving service, so mail to `info@solutionspartner.org` is stored in Resend (Emails → Receiving) rather than in a mailbox, unless forwarding is set up.
-- **Adding a file:** import it in `worker/src/index.js` and add it to the `ASSETS` map. Files that are not listed return the 404 page. The script has to stay under Cloudflare's size limit (3 MB compressed on the free plan; it is about 2.3 MB now).
-- **Automatic deploys:** `.github/workflows/deploy-cloudflare.yml` runs the same deploy on every push to `main`. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (permission: Workers Scripts, Edit) and `CLOUDFLARE_ACCOUNT_ID`. If the Cloudflare "Workers Builds" integration is also connected to this repository, disconnect it so only one of them deploys.
-
-### Environment Variables
-```
-NEXT_PUBLIC_FORM_ENDPOINT=your-form-api-endpoint
-NEXT_PUBLIC_GA_ID=your-google-analytics-id
-```
-
-## 📞 Form & CRM Integration
-
-The pipeline brief request form collects:
-- Full Name
-- Business Name
-- Email
-- Phone
-- Industry
-- Target Country / Region
-- Monthly Appointment Goal
-- Message
-
-Form data should integrate with:
-- CRM (HubSpot, Pipedrive, etc.)
-- Email automation (Zapier, Make, etc.)
-- Calendar booking systems (Calendly, etc.)
-
-## 🧪 Testing & Quality Checklist
-
-Before launch:
-- [ ] Logo renders correctly and is unmodified
-- [ ] Background asset displays as intended
-- [ ] Primary CTA visible above the fold
-- [ ] Form submission working end-to-end
-- [ ] Mobile layout responsive on all screen sizes
-- [ ] Animations smooth and non-distracting
-- [ ] Page load time < 3 seconds (Lighthouse score 90+)
-- [ ] Copy clear and compelling within first 5 seconds
-- [ ] All buttons route correctly
-- [ ] No placeholder content or broken links
-- [ ] SEO meta tags properly configured
-- [ ] Open Graph preview works on social platforms
-
-## 📚 Resources
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Framer Motion Documentation](https://www.framer.com/motion/)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-- [Remotion Documentation](https://www.remotion.dev/)
+✅ **Positioning** – Full-stack appointment generation, not lead resale
 
 ## 📝 License
 
-This project is proprietary to Global Solutions Partner. All code, design, and content are protected intellectual property.
+This project is proprietary to Global Solution Partners. All code, design and content are protected intellectual property. Contributions require authorization from Global Solution Partners leadership.
 
-## 👥 Contributing
+## 📧 Contact
 
-This is a proprietary project. Contributions require authorization from Global Solutions Partner leadership.
-
-## 📧 Contact & Support
-
-For questions about this website or Global Solutions Partner services:
-- **Email:** [contact@globalsolutionspartner.com]
-- **Phone:** [Your phone number]
-- **Website:** [www.globalsolutionspartner.com]
-
----
-
-**Built with precision for appointment-generation. No hype. Just results.**
+**Email:** info@solutionspartner.org · **Website:** https://solutionspartner.org/
