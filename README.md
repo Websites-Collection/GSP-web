@@ -14,7 +14,7 @@ The sections below describe the original product brief. **What is actually in th
 
 **Open items**
 
-- `/privacy` and `/cookies` exist (`privacy.html`, `cookies.html`). "Terms" in the footer is still plain text with no page. The site has no cookie consent banner yet, and the Avina tracking cookies load on page view; the notices say so.
+- `/privacy` and `/cookies` exist (`privacy.html`, `cookies.html`). "Terms" in the footer is still plain text with no page. Avina tracking loads only after a visitor accepts the cookie banner (choice stored in localStorage `gsp-cookie-choice`, 12 months; Global Privacy Control counts as a decline). The Cal.com calendar still loads without consent and may set its own cookies; the notices say so.
 - Add the controller's registered company name, address and (for UK) ICO registration number to the Privacy Notice once known.
 - Add the real social profile links to the footer when they exist (the placeholder icons were removed).
 
