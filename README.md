@@ -2,6 +2,8 @@
 
 The marketing site for **Global Solution Partners (GSP)**, an appointment and lead-generation agency working in the UK and the US. Live at **https://solutionspartner.org/** (`www` redirects to it).
 
+<p align="center"><img src="docs/images/site-hero-desktop.jpg" alt="Hero section of the Global Solution Partners website" width="900"></p>
+
 ## What is in this repository
 
 A single static page plus a small Cloudflare Worker that serves it. There is no Next.js, React, Tailwind or build step, so `npm install` and `npm run dev` do not apply.
@@ -20,6 +22,36 @@ A single static page plus a small Cloudflare Worker that serves it. There is no 
 | `CNAME`, `.nojekyll` | Leftovers from GitHub Pages hosting; harmless. |
 
 Served routes: `/`, `/privacy`, `/cookies`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, the favicon files, `/public/images/og-image.jpg`, the five `/public/videos/*.mp4` files and `POST /api/contact`. `/index.html` redirects to `/`. A file that is not imported in `worker/src/index.js` returns the 404 page.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  V["Visitor's browser"] -->|"HTTPS"| CF["Cloudflare edge<br/>solutionspartner.org"]
+  CF --> W["Worker gsp-website<br/>site files embedded in the script"]
+  W -->|"pages, robots, sitemap,<br/>llms.txt, images, video"| V
+  V -->|"POST /api/contact"| W
+  W -->|"origin, size, honeypot and<br/>rate-limit checks"| R["Resend API"]
+  R --> M["info@solutionspartner.org<br/>(Resend Receiving inbox)"]
+  V -.->|"booking calendar"| C["Cal.com"]
+  V -.->|"only after Accept"| A["Avina tracking"]
+  V -.->|"fonts, animation library"| CDN["jsDelivr / cdnjs"]
+```
+
+### Cookie consent flow
+
+```mermaid
+flowchart TD
+  L["Page loads"] --> S{"Saved choice,<br/>less than 12 months old?"}
+  S -->|"Accepted"| A["Load Avina"]
+  S -->|"Declined"| N["Avina stays off<br/>mesh-* cookies deleted"]
+  S -->|"None"| G{"Global Privacy<br/>Control sent?"}
+  G -->|"Yes"| N
+  G -->|"No"| B["Show banner"]
+  B -->|"Accept"| A
+  B -->|"Decline or no answer"| N
+  F["Footer: Cookie settings"] --> B
+```
 
 ## Run it locally
 
@@ -75,6 +107,26 @@ The inline calendar and both "Book a 30-minute call" buttons use Cal.com (`globa
 - Canonical, Open Graph and JSON-LD (Organization, WebSite, FAQPage with eight questions) all point to `https://solutionspartner.org/`.
 - The page is large (about 1.7 MB) because images are embedded as base64. Moving them to files would help load time and is the biggest remaining SEO item.
 - Everything is on one page, which limits the search topics the site can rank for. Per-vertical pages would be the next step.
+
+## Screenshots
+
+Captured from the live site on 29 December 2026.
+
+| Desktop | |
+| --- | --- |
+| ![Capabilities section](docs/images/site-capabilities-desktop.jpg) | ![Compliance section](docs/images/site-compliance-desktop.jpg) |
+| Capabilities: the two engines | Compliance |
+| ![FAQ section](docs/images/site-faq-desktop.jpg) | ![Contact form and booking](docs/images/site-contact-desktop.jpg) |
+| FAQ (opens to eight questions) | Contact form, with the privacy note under the button |
+
+| Cookie consent banner | Mobile |
+| --- | --- |
+| ![Cookie consent banner on desktop](docs/images/consent-banner-desktop.jpg) | <img src="docs/images/consent-banner-mobile.jpg" alt="Cookie consent banner on a phone" width="260"> |
+| First visit: Accept and Decline, tracking off until Accept | Same banner on a phone, with the hero page behind it |
+
+| Privacy Notice | Cookie Notice |
+| --- | --- |
+| ![Privacy Notice page](docs/images/privacy-notice.jpg) | ![Cookie Notice page](docs/images/cookie-notice.jpg) |
 
 ## Open items
 
