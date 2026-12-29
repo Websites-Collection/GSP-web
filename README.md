@@ -18,7 +18,6 @@ A single static page plus a small Cloudflare Worker that serves it. There is no 
 | `worker/src/index.js` | The Worker. It embeds the files above in the script, serves them with security headers and `Range` support for video, redirects `www` to the apex domain, and returns the 404 page for anything not listed. |
 | `worker/src/contact.js` | `POST /api/contact`, the contact form back end. |
 | `wrangler.jsonc` | Worker config: name `gsp-website`, file bundling rules, the contact-form rate limiter, observability. |
-| `.github/workflows/deploy-cloudflare.yml` | Deploys on every push to `main` (needs two repository secrets, see Deploy). |
 | `CNAME`, `.nojekyll` | Leftovers from GitHub Pages hosting; harmless. |
 
 Served routes: `/`, `/privacy`, `/cookies`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, the favicon files, `/public/images/og-image.jpg`, the five `/public/videos/*.mp4` files and `POST /api/contact`. `/index.html` redirects to `/`. A file that is not imported in `worker/src/index.js` returns the 404 page.
@@ -71,8 +70,8 @@ CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npx wrangler deploy
 A deploy is one script upload, because the files are embedded in the Worker. New versions can take a minute or two to reach every edge location, so a page may briefly show old and new versions.
 
 - **Adding a file:** import it in `worker/src/index.js` and add it to the `ASSETS` map. The script must stay under Cloudflare's size limit (3 MB compressed on the free plan; it is about 2.3 MB now).
-- **GitHub Actions:** `deploy-cloudflare.yml` runs the same deploy on pushes to `main`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` (permission: Workers Scripts, Edit) and `CLOUDFLARE_ACCOUNT_ID`. Without them the job fails at its first step, which is harmless if you deploy another way.
-- **Cloudflare Workers Builds:** the dashboard integration (`gsp-website`, `partnerworker`) currently fails on every commit with "Preview creation failed: Authentication error". The build token has to be reselected under Worker, Settings, Builds. If both this and the GitHub Action are active, disconnect one so only one deploys.
+- **No GitHub Action:** the repository has no deploy workflow. Deploys are run by hand with `wrangler deploy` (the previous Action, which needed `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, was removed because those secrets were never visible to it and it failed on every push to `main`).
+- **Cloudflare Workers Builds:** the dashboard integration (`gsp-website`, `partnerworker`) currently fails on every commit with "Preview creation failed: Authentication error". The build token has to be reselected under Worker, Settings, Builds.
 - **Cloudflare extras:** Cloudflare's managed `robots.txt` adds rules that block AI training crawlers on top of ours, and Cloudflare injects a `/.webmcp/bridge.js` script into the served HTML. Neither comes from this repo; both can be switched off in the Cloudflare dashboard.
 
 ## Contact form
@@ -141,7 +140,7 @@ Captured from the live site on 29 December 2026.
 - "Terms" in the footer is plain text; there is no Terms page.
 - Add the controller's registered company name, address and (for the UK) ICO registration number to the Privacy Notice once known; retention periods are only described in general terms.
 - Add real social profile links to the footer when they exist (the placeholder icons were removed).
-- Fix the Cloudflare Workers Builds token (see Deploy) and decide whether to keep the GitHub Action, the dashboard builds, or direct `wrangler deploy`.
+- Fix the Cloudflare Workers Builds token (see Deploy), or disconnect Workers Builds so only direct `wrangler deploy` is used.
 - Several figures on the page (for example results and client claims) are unverified marketing copy; confirm them before relying on them.
 
 ## Checks before you ship
