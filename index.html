@@ -498,6 +498,14 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
 .proc-photo.motion-vid{transition:transform .65s ease,filter .45s ease,opacity .5s ease}
 .cal-wrap{margin-top:56px}
 .cal-inline{width:100%;min-height:520px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.cal-gate{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px 24px}
+.cal-gate h4{font-family:var(--font-h);font-size:1.15rem;font-weight:800;color:var(--gold-1);margin:0}
+.cal-gate p{margin:0;max-width:34rem;color:var(--muted);font-size:.95rem}
+.cal-gate p a{color:var(--gold-2)}
+.cal-gate-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+a.c-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#consent .c-cal{margin-top:8px;color:var(--ink)}
+#consent .c-cal .linklike{color:var(--gold-2);font-weight:700}
 /* cookie consent banner */
 #consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:1800;max-width:780px;margin:0 auto;background:rgba(8,18,40,.98);border:1px solid rgba(233,185,73,.45);border-radius:16px;padding:18px 20px;box-shadow:0 24px 70px -18px #000;display:flex;gap:16px 22px;align-items:center;flex-wrap:wrap}
 #consent[hidden]{display:none}
@@ -531,8 +539,9 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
 <div id="consent" role="dialog" aria-modal="false" aria-labelledby="consentTitle" tabindex="-1" hidden>
   <div class="c-text">
     <h2 id="consentTitle">Cookies and visitor tracking</h2>
-    <p>We would like to use a visitor-tracking tool (Avina). It sets a cookie and records how you use this site, including what you type into forms, so we can follow up with interested businesses. <strong>It stays off unless you accept.</strong> The booking calendar is provided by Cal.com and may set its own cookies. See our <a href="/cookies">Cookie Notice</a> and <a href="/privacy">Privacy Notice</a>.</p>
+    <p>We would like to use a visitor-tracking tool (Avina). It sets a cookie and records how you use this site, including what you type into forms, so we can follow up with interested businesses. <strong>It stays off unless you accept.</strong> The booking calendar from Cal.com loads only if you choose to load it where it appears. See our <a href="/cookies">Cookie Notice</a> and <a href="/privacy">Privacy Notice</a>.</p>
     <p class="c-now" id="consentNow" hidden></p>
+    <p class="c-cal" id="consentCalRow" hidden><span id="consentCalState"></span> <button type="button" class="linklike" id="consentCalToggle"></button></p>
   </div>
   <div class="c-actions">
     <button type="button" class="c-btn accept" id="consentAccept">Accept</button>
@@ -1339,13 +1348,39 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
       <h3 style="font-size:1.5rem;font-weight:800;margin-top:10px">Pick a time that suits you.</h3>
     </div>
 <!-- Cal inline embed + element-click (popup) embed share one setup -->
-<div class="cal-inline" id="my-cal-inline-30min-copy"></div>
+<div class="cal-inline" id="my-cal-inline-30min-copy">
+  <div class="cal-gate" id="calGate">
+    <h4>Booking calendar</h4>
+    <p>The calendar is provided by Cal.com. Loading it connects your browser to Cal.com, which may set its own cookies. See our <a href="/cookies">Cookie Notice</a>. You can also book on Cal.com directly without loading it here.</p>
+    <div class="cal-gate-actions">
+      <button type="button" class="c-btn accept" id="calLoad" hidden>Load calendar</button>
+      <a class="c-btn decline" href="https://cal.com/global-solutions-partner.pages.dev/30min-copy" target="_blank" rel="noopener">Open booking page</a>
+    </div>
+  </div>
+</div>
 <script type="text/javascript">
-  /* The Cal.com embed script is only fetched when the calendar is close to the viewport. */
+  /* The Cal.com embed script is only fetched after the visitor chooses "Load calendar"
+     (remembered in localStorage as "gsp-cal-consent" for 12 months), and then only when the
+     calendar is close to the viewport. Without that choice the booking buttons are plain links
+     that open the booking page on cal.com in a new tab. */
   (function(){
-    var started = false;
+    var started = false, granted = false;
+    var KEY = 'gsp-cal-consent', MAXAGE = 365 * 864e5;
+    function consented(){
+      if(granted) return true;
+      try { var v = JSON.parse(localStorage.getItem(KEY)); return !!(v && v.on === true && Date.now() - Date.parse(v.t) < MAXAGE); } catch(e){ return false; }
+    }
+    function grant(){ granted = true; try { localStorage.setItem(KEY, JSON.stringify({v:1, on:true, t:new Date().toISOString()})); } catch(e){} }
+    function revoke(){ granted = false; try { localStorage.removeItem(KEY); } catch(e){} }
+    window.gspCal = { isOn: consented, set: function(on){ if(on) grant(); else revoke(); } };
+    var gate = document.getElementById('calGate'), loadBtn = document.getElementById('calLoad');
+    if(loadBtn){
+      loadBtn.hidden = false;
+      loadBtn.addEventListener('click', function(){ grant(); startCal(); });
+    }
     function startCal(){
-      if(started) return; started = true;
+      if(started || !consented()) return; started = true;
+      if(gate) gate.remove();
       (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
       Cal("init", "30min-copy", {origin:"https://cal.com"});
       Cal.config = Cal.config || {};
@@ -1374,7 +1409,7 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
       });
     });
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(en, o){ if(en[0].isIntersecting){ o.disconnect(); startCal(); } }, {rootMargin:'600px'}).observe(el);
+      new IntersectionObserver(function(en, o){ if(en.some(function(e){ return e.isIntersecting; })){ o.disconnect(); startCal(); } }, {rootMargin:'600px'}).observe(el);
     } else { window.addEventListener('load', startCal); }
   })();
 </script>
@@ -1844,6 +1879,7 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
   var box = document.getElementById('consent');
   if (!box) return;
   var now = document.getElementById('consentNow');
+  var calRow = document.getElementById('consentCalRow'), calState = document.getElementById('consentCalState'), calToggle = document.getElementById('consentCalToggle');
   var avinaLoaded = false;
 
   function read(){
@@ -1896,8 +1932,13 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
       var c = read();
       now.textContent = 'Your current choice: ' + (c ? (c.analytics ? 'tracking accepted.' : 'tracking declined.') : (gpc ? 'declined (your browser sends Global Privacy Control).' : 'not set.'));
       now.hidden = false;
+      var calOn = !!(window.gspCal && window.gspCal.isOn());
+      calState.textContent = 'Booking calendar (Cal.com): ' + (calOn ? 'loads automatically.' : 'not loaded unless you choose Load calendar.');
+      calToggle.textContent = calOn ? 'Turn off' : 'Turn on';
+      calRow.hidden = false;
     } else {
       now.hidden = true;
+      calRow.hidden = true;
     }
     box.hidden = false;
     if (settings) box.focus();
@@ -1910,6 +1951,11 @@ a:focus-visible,button:focus-visible,.work-card:focus-visible,summary:focus-visi
     var wasOn = avinaLoaded;
     write(false); hide(); clearAvinaCookies();
     if (wasOn) location.reload();   /* a running tracker cannot be unloaded */
+  });
+  calToggle.addEventListener('click', function(){
+    if (!window.gspCal) return;
+    window.gspCal.set(!window.gspCal.isOn());
+    location.reload();   /* the embed cannot be unloaded, and a fresh load starts it cleanly */
   });
   var settingsBtn = document.getElementById('cookieSettings');
   if (settingsBtn) settingsBtn.addEventListener('click', function(){ show(true); });

@@ -33,7 +33,7 @@ flowchart LR
   V -->|"POST /api/contact"| W
   W -->|"origin, size, honeypot and<br/>rate-limit checks"| R["Resend API"]
   R --> M["info@solutionspartner.org<br/>(Resend Receiving inbox)"]
-  V -.->|"booking calendar"| C["Cal.com"]
+  V -.->|"only after Load calendar"| C["Cal.com"]
   V -.->|"only after Accept"| A["Avina tracking"]
   V -.->|"fonts, animation library"| CDN["jsDelivr / cdnjs"]
 ```
@@ -86,7 +86,11 @@ A deploy is one script upload, because the files are embedded in the Worker. New
 
 ## Booking calendar
 
-The inline calendar and both "Book a 30-minute call" buttons use Cal.com (`global-solutions-partner.pages.dev/30min-copy`, namespace `30min-copy`, dark theme). The embed script loads lazily when the calendar nears the viewport or on first interaction with a booking button. If it has not loaded, the buttons fall back to opening the booking page in a new tab.
+The booking page is on Cal.com (`global-solutions-partner.pages.dev/30min-copy`, namespace `30min-copy`, dark theme). The calendar embed is **gated behind consent**:
+
+- The inline calendar starts as a placeholder with **Load calendar** and **Open booking page** buttons. Nothing from Cal.com is requested until the visitor presses Load calendar. The choice is stored in `localStorage` as `gsp-cal-consent` for 12 months; on later visits the embed loads automatically once the calendar is near the viewport.
+- Without that choice, both "Book a 30-minute call" buttons are ordinary links that open the booking page on cal.com in a new tab. With it, they open the Cal.com popup.
+- "Cookie settings" in the footer shows the calendar's state and can turn it on or off (the page reloads, because an embed cannot be unloaded). Turning it off does not delete cookies Cal.com has already set on its own domain; the Cookie Notice says so.
 
 ## Privacy, cookies and third parties
 
@@ -94,13 +98,13 @@ The inline calendar and both "Book a 30-minute call" buttons use Cal.com (`globa
 | --- | --- |
 | Cloudflare | Hosts and delivers the site (Worker, DNS, security). |
 | Resend | Sends the contact form and receives mail for `info@solutionspartner.org`. |
-| Cal.com | Booking calendar; may set its own cookies. Loads without consent. |
+| Cal.com | Booking calendar; may set its own cookies. Loads only after the visitor chooses "Load calendar". |
 | Avina | Visitor and form tracking. Loads **only after the visitor accepts** the cookie banner. |
 | jsDelivr, cdnjs | Fonts and the GSAP animation library. |
 
 - **Consent banner (`index.html`):** Accept and Decline carry equal weight. The choice is kept in `localStorage` under `gsp-cookie-choice` for 12 months. The footer's "Cookie settings" button (or `/#cookie-settings`) reopens it. Global Privacy Control counts as a decline unless the visitor presses Accept. Switching from Accept to Decline deletes the `mesh-*` cookies and reloads the page.
 - **What Avina does once accepted:** sets the `mesh-visitor-id` cookie (30 days), sends visit and form data to Avina, looks up the IP address through `api.ipify.org` for browsers not set to a European time zone, and can load third-party visitor-identification scripts if that is enabled in the Avina account. Both notices describe this; update them if the tracking setup changes.
-- The site itself sets no cookies.
+- The site itself sets no cookies. It stores two choices in `localStorage`: `gsp-cookie-choice` (tracking) and `gsp-cal-consent` (booking calendar).
 
 ## SEO notes
 
@@ -124,6 +128,10 @@ Captured from the live site on 29 December 2026.
 | ![Cookie consent banner on desktop](docs/images/consent-banner-desktop.jpg) | <img src="docs/images/consent-banner-mobile.jpg" alt="Cookie consent banner on a phone" width="260"> |
 | First visit: Accept and Decline, tracking off until Accept | Same banner on a phone, with the hero page behind it |
 
+| Booking calendar before consent |
+| --- |
+| ![Booking calendar placeholder with Load calendar and Open booking page buttons](docs/images/calendar-gate.jpg) |
+
 | Privacy Notice | Cookie Notice |
 | --- | --- |
 | ![Privacy Notice page](docs/images/privacy-notice.jpg) | ![Cookie Notice page](docs/images/cookie-notice.jpg) |
@@ -132,7 +140,6 @@ Captured from the live site on 29 December 2026.
 
 - "Terms" in the footer is plain text; there is no Terms page.
 - Add the controller's registered company name, address and (for the UK) ICO registration number to the Privacy Notice once known; retention periods are only described in general terms.
-- The Cal.com calendar loads without consent (see above); gating it behind a click or consent is possible.
 - Add real social profile links to the footer when they exist (the placeholder icons were removed).
 - Fix the Cloudflare Workers Builds token (see Deploy) and decide whether to keep the GitHub Action, the dashboard builds, or direct `wrangler deploy`.
 - Several figures on the page (for example results and client claims) are unverified marketing copy; confirm them before relying on them.
@@ -140,7 +147,7 @@ Captured from the live site on 29 December 2026.
 ## Checks before you ship
 
 - `npx wrangler dev --local`, then load `/`, `/privacy`, `/cookies`, an unknown path (404) and confirm the footer links work.
-- With cookies cleared: the banner shows, nothing from Avina loads before a choice, Accept loads it, Decline keeps it off and survives a reload.
+- With cookies cleared: the banner shows, nothing from Avina loads before a choice, Accept loads it, Decline keeps it off and survives a reload. The booking calendar shows its placeholder, makes no request to cal.com until Load calendar is pressed, and the booking buttons open cal.com in a new tab.
 - Submit the contact form once and confirm the message arrives (Resend, Emails, Receiving).
 - Check the page at 390 px and 1280 px wide for horizontal scrolling, and tab through the banner and form by keyboard.
 

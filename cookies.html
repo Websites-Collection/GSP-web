@@ -50,10 +50,10 @@
 
 <p>Cookies are small text files a website stores in your browser. We also describe similar technologies here, such as local storage and tracking scripts. This notice lists what <strong>solutionspartner.org</strong> uses. For how we handle personal information more broadly, see our <a href="/privacy">Privacy Notice</a>.</p>
 
-<div class="note"><p><strong>Your choice:</strong> visitor tracking (Avina) is off unless you press Accept in the cookie banner. You can change your choice at any time with "Cookie settings" in the page footer, or <a href="/#cookie-settings">open the cookie settings now</a>.</p></div>
+<div class="note"><p><strong>Your choice:</strong> visitor tracking (Avina) is off unless you press Accept in the cookie banner, and the Cal.com booking calendar is not loaded unless you choose "Load calendar". You can change either at any time with "Cookie settings" in the page footer, or <a href="/#cookie-settings">open the cookie settings now</a>.</p></div>
 
 <h2>Cookies set by the site itself</h2>
-<p>The site's own code does not set any cookies. It saves one item in your browser's local storage, <code>gsp-cookie-choice</code>, which remembers whether you accepted or declined tracking. It holds your choice and the date, is not sent to any server, and is kept for 12 months before we ask again. This is the only thing the site stores unless you accept tracking.</p>
+<p>The site's own code does not set any cookies. It saves up to two items in your browser's local storage: <code>gsp-cookie-choice</code>, which remembers whether you accepted or declined tracking, and <code>gsp-cal-consent</code>, which remembers that you chose to load the booking calendar. Each holds only your choice and the date, is not sent to any server, and is kept for 12 months before we ask again. These are the only things the site stores unless you accept tracking or load the calendar.</p>
 
 <h2>Visitor tracking (Avina) – only after you accept</h2>
 <p>If you press Accept in the cookie banner, the Avina script runs in your browser and sets the following first-party cookies on solutionspartner.org. Avina's servers also receive visit and form information, as described in the <a href="/privacy">Privacy Notice</a>. If you decline, or have not answered, none of this loads, and any of these cookies left in your browser are deleted. If you later switch from Accept to Decline, they are deleted and the page reloads.</p>
@@ -68,15 +68,15 @@
 </table></div>
 <p>The script also contacts <code>api.withmesh.com</code> (Avina) and, for browsers not set to a European time zone, <code>api.ipify.org</code> to look up your IP address. If visitor identification is switched on, it may load scripts from <code>cdn.vector.co</code> or <code>cloudfront.net</code>, and those services may set their own cookies.</p>
 
-<h2>Booking calendar (Cal.com)</h2>
-<p>The calendar and booking pop-up are loaded from Cal.com when you scroll to the calendar or choose to book, <strong>whether or not you accepted tracking</strong>. Cal.com may set its own cookies or use local storage in your browser, under its own cookie policy.</p>
+<h2>Booking calendar (Cal.com) – only after you load it</h2>
+<p>The booking calendar is not loaded when you visit. It loads from Cal.com only if you choose "Load calendar" where it appears, and then on later visits until you turn it off in "Cookie settings". Until then, the "Book a 30-minute call" buttons are ordinary links that open Cal.com's own booking page in a new tab; nothing from Cal.com is loaded on this site. Once the calendar is loaded, Cal.com may set its own cookies or use local storage in your browser, under its own cookie policy. Turning the calendar off stops it loading here; cookies Cal.com has already set stay in your browser until you delete them in your browser settings.</p>
 
 <h2>Hosting and delivery (Cloudflare, jsDelivr, cdnjs)</h2>
 <p>Cloudflare delivers the site and may set security cookies to tell people from automated traffic and protect against abuse. We did not see any set on the page at the time of writing, but this can change without notice. Fonts (jsDelivr) and the animation library (cdnjs) are fetched from those services, which receive your IP address and browser details; we do not expect them to set cookies.</p>
 
 <h2>How to control cookies</h2>
 <ul>
-  <li><strong>Cookie settings:</strong> use "Cookie settings" in the page footer (or <a href="/#cookie-settings">this link</a>) to accept or decline tracking at any time.</li>
+  <li><strong>Cookie settings:</strong> use "Cookie settings" in the page footer (or <a href="/#cookie-settings">this link</a>) to accept or decline tracking and to turn the booking calendar on or off at any time.</li>
   <li><strong>Browser settings:</strong> you can block or delete cookies in your browser's privacy settings. Blocking the tracking cookies does not affect the contact form or the booking calendar.</li>
   <li><strong>Global Privacy Control:</strong> if your browser or an extension sends this signal and you have not made a choice, we treat it as a decline: no banner is shown and tracking stays off. If you press Accept yourself, we follow that choice. The Avina script also passes the signal on to Avina.</li>
   <li><strong>Content blockers:</strong> a tracker-blocking extension will stop the Avina script and its network requests.</li>
